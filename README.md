@@ -1,12 +1,14 @@
 # ICT Engineering Portfolio
 
-<p align="left">
-  <a href="https://mylo123ai-hue.github.io/ict-engineering-portfolio/"><strong>▶ Explore the live portfolio demo</strong></a><br />
-</p>
+## One sentence to five working ICT demos
 
-**Five interactive ICT operations applications, built as a human-directed AI project.** The portfolio demonstrates practical engineering decisions across infrastructure, security, service desk, network troubleshooting, and change control.
+I started with a one-sentence brief: build something an ICT engineering hiring manager would find impressive. I chose the direction and scope; my AI workflow turned that brief into five interactive demos covering infrastructure health, security triage, helpdesk, network fault isolation, and change control.
 
-The starting brief was approximately: “Build me something that someone hiring an ICT engineer might find impressive.” Prompt Perfect structured it; Designer applied the configured engineering principles and presented options; the owner selected this portfolio. Luna 6 High implemented the original project and prior improvements. Codex Cloud completed the final engineering refinement recorded below. The AI systems implemented the code; the owner directed the project and selected its scope.
+I built this portfolio to show how I use OpenClaw Lab and AI tools to take a small brief through to working software with evidence. The recorded build used Prompt Perfect to structure the brief, Designer to propose options, Luna 6 High for the initial implementation, and Codex Cloud for the final refinement. I directed the project; AI implemented the code.
+
+**Start here: [Failed ERP patch and verified rollback](docs/case-studies.md#5--change-control--erp-security-patch).** In this synthetic case, a failed validation triggers rollback. The change stays open until a separate check confirms recovery against the pre-change baseline. See the [verification record](docs/verification.md) for test results and limitations.
+
+[Open the public browser demo](https://mylo123ai-hue.github.io/ict-engineering-portfolio/) · [See the workflow screenshots](docs/screenshots.md)
 
 **Vanilla JavaScript · Python standard library · SQLite · five applications · synthetic scenarios only**
 
@@ -126,4 +128,6 @@ The owner set the direction and selected the project. The named AI systems imple
 
 ## Limits
 
-This is a private, local portfolio demonstration, not an operational control plane. It has no authentication, authorization, live infrastructure integrations, real notifications, or cloud persistence. All operational scenarios and test records are synthetic. Repository visibility remains private; no website or external service was deployed.
+This repository and its GitHub Pages browser demo are public. The public demo is a static preview using browser-local state; it does not run the Python API or SQLite backend. To try the backend and its revision and backup features, run the project locally as described above. The local server is unauthenticated and should not be exposed publicly.
+
+All operational scenarios and test records are synthetic. This is a portfolio demonstration, not an operational control plane. It does not connect to live infrastructure, send real notifications, or provide cloud persistence.
