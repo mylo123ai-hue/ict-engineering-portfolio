@@ -12,6 +12,9 @@ const navItems = [
   { id: "network", icon: "⌘", label: "Network isolation", short: "Fault isolation", mobileLabel: "Network" },
   { id: "maintenance", icon: "◷", label: "Maintenance & rollback", short: "Maintenance", mobileLabel: "Change" }
 ];
+// The public Pages demo has no state API; the local Python app still syncs to SQLite.
+const browserOnlyDemo = location.hostname === "mylo123ai-hue.github.io" &&
+  /^\/ict-engineering-portfolio(?:\/|$)/.test(location.pathname);
 const storageKey = "northstar-ict-demo-v2";
 const conflictStorageKey = `${storageKey}-sync-conflict-v1`;
 const revisionStorageKey = `${storageKey}-server-revision-v1`;
@@ -59,6 +62,10 @@ function save() {
   let localSaved = false;
   try { localStorage.setItem(storageKey, JSON.stringify(state)); storageUnavailable = false; localSaved = true; }
   catch { storageUnavailable = true; }
+  if (browserOnlyDemo) {
+    setPersistenceStatus(localSaved ? "browser" : "session");
+    return localSaved;
+  }
   if (backendReady) queueBackendSave();
   else if (appReady && persistenceMode === "local") {
     preserveUnsyncedSnapshot();
@@ -86,6 +93,8 @@ function setPersistenceStatus(mode) {
     connected: "DB saved",
     saving: "DB saving",
     local: "Local only",
+    browser: "Browser only",
+    session: "Session only",
     conflict: "Sync conflict"
   };
   status.textContent = labels[mode] || labels.local;
@@ -98,7 +107,11 @@ function setPersistenceStatus(mode) {
   if (reload) reload.hidden = !conflict;
   if (retry) retry.hidden = !conflict;
   const summary = document.querySelector("#persistenceSummary");
-  if (summary) summary.textContent = mode === "connected" || mode === "saving" ? "SQLite-backed" : "browser fallback";
+  if (summary) {
+    if (mode === "browser") summary.textContent = "Saved in this browser";
+    else if (mode === "session") summary.textContent = "Browser storage unavailable";
+    else summary.textContent = mode === "connected" || mode === "saving" ? "SQLite-backed" : "browser fallback";
+  }
 }
 function queueBackendSave() {
   const snapshot = structuredClone(state);
@@ -156,6 +169,16 @@ function storeLocalSnapshot(snapshot) {
   catch { storageUnavailable = true; }
 }
 async function initializeApp() {
+  if (browserOnlyDemo) {
+    // Recover an older demo copy only when the normal browser save is missing.
+    if (!hasValidLocalState && localConflictBackup) state = localConflictBackup;
+    persistenceConflict = false;
+    appReady = true;
+    storeLocalSnapshot(state);
+    setPersistenceStatus(storageUnavailable ? "session" : "browser");
+    render();
+    return;
+  }
   if (localConflictBackup) {
     state = localConflictBackup;
     persistenceConflict = true;
