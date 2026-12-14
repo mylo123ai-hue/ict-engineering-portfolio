@@ -6,6 +6,17 @@
 
 Five synthetic case types share a decision and evidence loop. All scenarios are synthetic; the charts use recorded README evidence, not a new test run.
 
+### Existing visual evidence
+
+[![Portfolio desktop](docs/screenshots/final-cycle/homepage-desktop.jpg)](docs/screenshots/final-cycle/homepage-desktop.jpg)
+
+[![Rollback workflow](docs/screenshots/final-cycle/maintenance-rollback.jpg)](docs/screenshots/final-cycle/maintenance-rollback.jpg)
+
+![ICT ENGINEERING conceptual workflow: Signal or request → Investigate → Choose action → Verify outcome](docs/readme-showcase/workflow.svg)
+
+<details>
+<summary>Text and Mermaid workflow</summary>
+
 ```mermaid
 flowchart TD
   A["Signal or request"]
@@ -17,11 +28,9 @@ flowchart TD
   C --> D
 ```
 
-### Existing visual evidence
+</details>
 
-[![Portfolio desktop](docs/screenshots/final-cycle/homepage-desktop.jpg)](docs/screenshots/final-cycle/homepage-desktop.jpg)
 
-[![Rollback workflow](docs/screenshots/final-cycle/maintenance-rollback.jpg)](docs/screenshots/final-cycle/maintenance-rollback.jpg)
 
 ### Recorded verification
 
