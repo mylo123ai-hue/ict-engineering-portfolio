@@ -1,4 +1,41 @@
+![ICT Engineering Portfolio banner](docs/readme-showcase/banner.svg)
+
 # ICT Engineering Portfolio
+
+## Project at a glance
+
+Five synthetic case types share a decision and evidence loop. All scenarios are synthetic; the charts use recorded README evidence, not a new test run.
+
+```mermaid
+flowchart TD
+  A["Signal or request"]
+  B["Investigate"]
+  C["Choose action"]
+  D["Verify outcome"]
+  A --> B
+  B --> C
+  C --> D
+```
+
+### Existing visual evidence
+
+[![Portfolio desktop](docs/screenshots/final-cycle/homepage-desktop.jpg)](docs/screenshots/final-cycle/homepage-desktop.jpg)
+
+[![Rollback workflow](docs/screenshots/final-cycle/maintenance-rollback.jpg)](docs/screenshots/final-cycle/maintenance-rollback.jpg)
+
+### Recorded verification
+
+![Recorded test suite breakdown: 27 Node and 73 Python tests](docs/readme-showcase/evidence.svg)
+
+| Suite | Tests |
+|---|---:|
+| Node | 27 |
+| Python | 73 |
+
+Existing README, Verification evidence. Historical reported counts.
+
+---
+
 
 ## One sentence to five working ICT demos
 
