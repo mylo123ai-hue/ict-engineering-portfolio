@@ -1,4 +1,66 @@
+![ICT Engineering Portfolio banner](docs/readme-showcase/banner.svg)
+
 # ICT Engineering Portfolio
+
+## Project at a glance
+
+Five synthetic case types share a decision and evidence loop. All scenarios are synthetic; the charts use recorded README evidence, not a new test run.
+
+### Existing visual evidence
+
+[![Portfolio desktop](docs/screenshots/final-cycle/homepage-desktop.jpg)](docs/screenshots/final-cycle/homepage-desktop.jpg)
+
+[![Rollback workflow](docs/screenshots/final-cycle/maintenance-rollback.jpg)](docs/screenshots/final-cycle/maintenance-rollback.jpg)
+
+
+### Five engineering case studies
+
+![Five engineering case studies: INFRASTRUCTURE: Diagnose and verify service recovery; SECURITY: Prioritize findings and remediation; HELPDESK: Capture impact and resolve tickets; NETWORK: Isolate the fault boundary; CHANGE CONTROL: Validate changes and verify rollback](docs/readme-showcase/feature-story.svg)
+
+Existing README, The applications. All cases are synthetic.
+
+<details>
+<summary>Recovery is a separate check — illustrated detail</summary>
+
+![Recovery is a separate check: VALIDATION FAILS: Execute rollback; VERIFY RECOVERY: Compare with pre-change baseline; CLOSE CHANGE: Only after separate recovery check](docs/readme-showcase/technical-view.svg)
+
+Source: synthetic ERP patch case, existing README.
+
+</details>
+
+![ICT ENGINEERING conceptual workflow: Signal or request → Investigate → Choose action → Verify outcome](docs/readme-showcase/workflow.svg)
+
+<details>
+<summary>Text and Mermaid workflow</summary>
+
+```mermaid
+flowchart TD
+  A["Signal or request"]
+  B["Investigate"]
+  C["Choose action"]
+  D["Verify outcome"]
+  A --> B
+  B --> C
+  C --> D
+```
+
+</details>
+
+
+
+### Recorded verification
+
+![Recorded test suite breakdown: 27 Node and 73 Python tests](docs/readme-showcase/evidence.svg)
+
+| Suite | Tests |
+|---|---:|
+| Node | 27 |
+| Python | 73 |
+
+Existing README, Verification evidence. Historical reported counts.
+
+---
+
 
 ## One sentence to five working ICT demos
 
